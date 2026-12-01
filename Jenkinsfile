@@ -64,7 +64,7 @@ pipeline {
         }
 
         stage('Push images') {
-            when { branch 'main' }
+            when { expression { env.GIT_BRANCH == 'origin/main' || env.GIT_BRANCH == 'main' } }
             steps {
                 withCredentials([usernamePassword(credentialsId: 'dockerhub',
                                                   usernameVariable: 'DH_USER',
@@ -90,3 +90,4 @@ pipeline {
         always  { sh 'docker image prune -f >/dev/null 2>&1 || true' }
     }
 }
+
