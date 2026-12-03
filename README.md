@@ -62,6 +62,19 @@ Jenkinsfile        Declarative Jenkins pipeline
 2. From the `docker` folder run `docker compose up -d --build`.
 3. Open http://localhost:4200
 
+## Monitoring
+
+A Prometheus and Grafana stack runs in Docker (`monitoring/`):
+
+- **node-exporter** exposes host CPU, memory and disk metrics.
+- **cAdvisor** exposes per-container metrics.
+- **Prometheus** scrapes both every 15 seconds and keeps 7 days of data.
+- **Grafana** is provisioned with the Prometheus data source, and shows imported dashboards for the host and the containers.
+
+Both web interfaces are bound to `127.0.0.1` only. The Grafana admin password is read from a git-ignored `.env` file (`monitoring/.env.example` shows the format).
+
+Start it with `docker compose up -d` in the `monitoring` folder, then open http://localhost:3000.
+
 ## Known limitations
 
 - The deployed version uses an in-memory store, because SQL Server needs more memory than a `t3.micro` has. Local Compose uses SQL Server with EF Core migrations.
