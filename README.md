@@ -70,6 +70,7 @@ A Prometheus and Grafana stack runs in Docker (`monitoring/`):
 - **cAdvisor** exposes per-container metrics.
 - **Prometheus** scrapes both every 15 seconds and keeps 7 days of data.
 - **Grafana** is provisioned with the Prometheus data source, and shows imported dashboards for the host and the containers.
+- An alert rule fires when a scrape target goes down. It was tested by stopping `node-exporter`.
 
 Both web interfaces are bound to `127.0.0.1` only. The Grafana admin password is read from a git-ignored `.env` file (`monitoring/.env.example` shows the format).
 
