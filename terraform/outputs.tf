@@ -12,3 +12,11 @@ output "ssh_command" {
   description = "Command to log in to the server"
   value       = "ssh -i ~/.ssh/devops-key ubuntu@${module.compute.public_ip}"
 }
+
+output "alarm_name" {
+  value = module.alerts.alarm_name
+}
+
+output "sns_topic_arn" {
+  value = module.alerts.sns_topic_arn
+}

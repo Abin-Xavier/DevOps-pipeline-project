@@ -1,1 +1,2 @@
 my_ip_cidr = "YOUR.PUBLIC.IP.HERE/32"
+alert_email = "you@example.com"

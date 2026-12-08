@@ -18,3 +18,11 @@ module "compute" {
   subnet_id         = module.network.public_subnet_id
   security_group_id = module.network.web_security_group_id
 }
+
+module "alerts" {
+  source = "./modules/alerts"
+
+  project_name = var.project_name
+  instance_id  = module.compute.instance_id
+  alert_email  = var.alert_email
+}

@@ -443,3 +443,7 @@ backup-day6/
 # Ansible
 ansible/inventory.ini
 *.retry
+
+# Additional Terraform protection
+crash.*.log
+*.backup
