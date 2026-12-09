@@ -1,0 +1,25 @@
+
+image:
+  repository: abinxavier1030
+  tag: "latest"
+  pullPolicy: IfNotPresent
+
+db:
+  image: mcr.microsoft.com/mssql/server:2022-latest
+  storage: 2Gi
+  memoryRequest: 2Gi
+  memoryLimit: 3Gi
+
+api:
+  replicas: 1
+
+frontend:
+  replicas: 1
+  image:
+    repository: taskfrontend
+    tag: "compose"
+    pullPolicy: IfNotPresent
+  service:
+    type: ClusterIP
+    port: 80
+
