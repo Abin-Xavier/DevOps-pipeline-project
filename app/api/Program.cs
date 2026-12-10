@@ -43,7 +43,18 @@ app.MapPost("/api/tasks", async (NewTask input, AppDbContext db) =>
     await db.SaveChangesAsync();
     return Results.Created($"/api/tasks/{task.Id}", task);
 });
+app.MapDelete("/api/tasks/{id:int}", async (int id, AppDbContext db) =>
+{
+    var task = await db.Tasks.FindAsync(id);
 
+    if (task is null)
+        return Results.NotFound(new { message = "Task not found" });
+
+    db.Tasks.Remove(task);
+    await db.SaveChangesAsync();
+
+    return Results.NoContent();
+});
 app.Run();
 
 record NewTask(string Title);
