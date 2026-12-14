@@ -5,6 +5,7 @@ on:
     workflows: ["CI"]
     types: [completed]
     branches: [main]
+
   workflow_dispatch:
     inputs:
       tag:
@@ -23,7 +24,9 @@ jobs:
     if: >
       github.event_name == 'workflow_dispatch' ||
       github.event.workflow_run.conclusion == 'success'
+
     runs-on: ubuntu-latest
+
     steps:
       - name: Work out the image tag
         id: vars
@@ -39,18 +42,21 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.DEPLOY_SSH_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null
+          echo "${{ secrets.DEPLOY_HOST }} ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFCYzSqx5DIWjCgeduEvk194x8rdq7FFKsH6Vhddgkv6" >> ~/.ssh/known_hosts
 
       - name: Deploy over SSH (rolls back automatically on failure)
         run: |
-          ssh -i ~/.ssh/deploy_key -o ServerAliveInterval=30 \
+          ssh -i ~/.ssh/deploy_key \
+            -o StrictHostKeyChecking=yes \
+            -o ServerAliveInterval=30 \
             "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}" \
             "DOCKERHUB_USERNAME='${{ secrets.DOCKERHUB_USERNAME }}' ~/app/deploy.sh '${{ steps.vars.outputs.tag }}'"
 
       - name: Final check from the outside
         run: |
           sleep 3
-          curl -fsS --retry 5 --retry-delay 4 "http://${{ secrets.DEPLOY_HOST }}/health"
+          curl -fsS --retry 5 --retry-delay 4 \
+            "http://${{ secrets.DEPLOY_HOST }}/health"
 
       - name: Remove the SSH key
         if: always()
