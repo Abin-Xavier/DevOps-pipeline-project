@@ -50,7 +50,7 @@ jobs:
       - name: Final check from the outside
         run: |
           sleep 3
-          curl -fsS --retry 5 --retry-delay 4 "https://${{ secrets.DEPLOY_HOST }}/health" -k
+          curl -fsS --retry 5 --retry-delay 4 "http://${{ secrets.DEPLOY_HOST }}/health"
 
       - name: Remove the SSH key
         if: always()
